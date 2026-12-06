@@ -1,7 +1,7 @@
 from pathlib import Path
 import zipfile
 import xarray as xr
-
+from src.io import save_to_netcdf
 #We want to save EOBS and GCM data in .nc files. 1 for eobs and 3 for GCM (one for each experiment: historical, rcp4.5 and rcp8.5)
 
 def unzip_once(source, destiny):
@@ -13,11 +13,6 @@ def unzip_once(source, destiny):
     for z in sorted(source.glob("*.zip")):
         with zipfile.ZipFile(z) as zf:
             zf.extractall(destiny)
-
-def save_to_netcdf(ds, out):
-    """Saves a xarray.Dataset to a .nc file, with standard compression settings. Creates the parent folder if it does not exist"""
-    out.parent.mkdir(parents=True, exist_ok=True)
-    ds.to_netcdf(out, encoding={v: {"zlib": True, "complevel": 4} for v in ds.data_vars})
 
 
 ROOT = Path(r"C:\Users\hment\Documents\pyrenees-downscaling")
